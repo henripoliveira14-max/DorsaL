@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dorsal AI</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#121212;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+}
+
+header{
+  background:#1e1e1e;
+  padding:15px;
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+}
+
+#chat{
+  flex:1;
+  overflow-y:auto;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.message{
+  padding:10px 14px;
+  border-radius:12px;
+  max-width:85%;
+  word-break:break-word;
+}
+
+.user{
+  background:#2563eb;
+  align-self:flex-end;
+}
+
+.bot{
+  background:#2a2a2a;
+  align-self:flex-start;
+}
+
+#inputArea{
+  display:flex;
+  padding:10px;
+  background:#1e1e1e;
+}
+
+#userInput{
+  flex:1;
+  padding:10px;
+  font-size:16px;
+  border:none;
+  outline:none;
+  border-radius:6px;
+}
+
+button{
+  margin-left:8px;
+  padding:10px 14px;
+  border:none;
+  border-radius:6px;
+  background:#16a34a;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+pre{
+  background:#000;
+  padding:10px;
+  border-radius:8px;
+  overflow:auto;
+  margin-top:8px;
+}
+</style>
+</head>
+<body>
+
+<header>DORSAL AI 🤖</header>
+
+<div id="chat"></div>
+
+<div id="inputArea">
+  <input type="text" id="userInput" placeholder="Digite algo..." />
+  <button onclick="sendMessage()">Enviar</button>
+</div>
+
+<script>
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("userInput");
+
+function addMessage(text, type){
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.innerHTML = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage(){
+  const text = input.value.trim();
+  if(!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  setTimeout(() => responder(text), 300);
+}
+
+function responder(text){
+
+  const msg = text.toLowerCase();
+
+  if(msg === "oi" || msg === "ola" || msg === "olá"){
+    addMessage("Oi 👋 Eu sou a Dorsal AI. Peça para criar site, botão ou jogo.", "bot");
+    return;
+  }
+
+  if(msg.includes("quem é você")){
+    addMessage("Sou a Dorsal AI da PHC Studios 🤖 especializada em programação.", "bot");
+    return;
+  }
+
+  if(msg.includes("criar site")){
+    gerarCodigoSite();
+    return;
+  }
+
+  if(msg.includes("criar botão") || msg.includes("criar botao")){
+    gerarCodigoBotao();
+    return;
+  }
+
+  if(msg.includes("criar jogo")){
+    gerarCodigoJogo();
+    return;
+  }
+
+  addMessage("🤖 Não entendi totalmente. Tente: criar site, criar botão ou criar jogo.", "bot");
+}
+
+function gerarCodigoSite(){
+  const codigo = `
+<!DOCTYPE html>
+<html>
+<head>
+<title>Meu Site</title>
+<style>
+body{
+  background:black;
+  color:white;
+  text-align:center;
+}
+button{
+  padding:10px;
+  background:red;
+  color:white;
+}
+</style>
+</head>
+<body>
+<h1>Site criado pela Dorsal</h1>
+<button onclick="alert('Funcionou!')">Clique</button>
+</body>
+</html>
+  `;
+
+  mostrarCodigo(codigo);
+}
+
+function gerarCodigoBotao(){
+  const codigo = `
+<button onclick="alert('Funcionou!')">
+Clique aqui
+</button>
+  `;
+
+  mostrarCodigo(codigo);
+}
+
+function gerarCodigoJogo(){
+  const codigo = `
+<!DOCTYPE html>
+<html>
+<body style="background:black;color:white;text-align:center;">
+<h1>Mini Jogo</h1>
+<button onclick="ganhar()">Ganhar ponto</button>
+<p id="pontos">Pontos: 0</p>
+
+<script>
+let pontos = 0;
+function ganhar(){
+  pontos++;
+  document.getElementById("pontos").innerText = "Pontos: " + pontos;
+}
+<\/script>
+
+</body>
+</html>
+  `;
+
+  mostrarCodigo(codigo);
+}
+
+function mostrarCodigo(codigo){
+  const container = document.createElement("div");
+  container.className = "message bot";
+
+  const pre = document.createElement("pre");
+  pre.textContent = codigo;
+
+  const copyBtn = document.createElement("button");
+  copyBtn.textContent = "Copiar Código";
+  copyBtn.onclick = () => {
+    navigator.clipboard.writeText(codigo);
+    alert("Código copiado!");
+  };
+
+  container.appendChild(document.createTextNode("Aqui está seu código:"));
+  container.appendChild(pre);
+  container.appendChild(copyBtn);
+
+  chat.appendChild(container);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
